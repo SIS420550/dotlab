@@ -506,7 +506,11 @@ $('file').onchange = () => {
   if (file) loadImage(file);
 };
 $('save').onclick = download;
-$('help').onclick = () => $('guide').showModal();
+$('help').onclick = () => {
+  $('license').open = false;
+  $('guide').showModal();
+  $('guide').scrollTop = 0;
+};
 $('close').onclick = () => $('guide').close();
 $('demo').onclick = () => { $('guide').close(); loadImage(); };
 $('guide').onclick = e => {

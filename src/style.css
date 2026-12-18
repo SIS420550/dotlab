@@ -217,6 +217,25 @@ dialog {
   border-radius: 15px; width: min(440px, 92vw); box-shadow: 0 12px 60px #0009;
 }
 dialog::backdrop { background: #060708b8; }
+#guide:has(#license[open]) { width: min(540px, 92vw); }
+#license { border-block: 1px solid #3a3b40; margin: 14px 0; }
+#license summary {
+  list-style: none; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;
+  cursor: pointer; padding: 12px 0; gap: 6px; font-size: 13px; color: #b5b6bc;
+}
+#license summary::-webkit-details-marker { display: none; }
+#license summary b { font-weight: 600; color: var(--ink); }
+#license summary span:last-child { display: inline-flex; align-items: center; gap: 4px; color: var(--accent); }
+#license summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+#license[open] .icon { transform: rotate(180deg); }
+#license[open] ~ * { display: none; }
+#license-text {
+  color: #c9cbd1; font-size: 13px; line-height: 1.7; white-space: pre-wrap; overflow-wrap: anywhere;
+  padding: 14px 8px 16px 0; border-top: 1px solid #3a3b40; user-select: text;
+  max-height: max(120px, 100dvh - 210px); overflow-y: auto; scrollbar-width: thin;
+  scrollbar-color: #686a71 transparent;
+}
+#license-text strong, #license-text::first-line { color: var(--ink); font-weight: 600; }
 #close { padding: 6px; border-radius: 5px; color: var(--muted); }
 #close:hover { background-color: #ffffff11; }
 dialog h3 { font-weight: 600; margin-top: 20px; }

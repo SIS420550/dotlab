@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#17181a">
+  <meta name="author" content="SIS420550">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; worker-src blob:">
   <title>DotLab · 点阵转换器</title>
   <link rel="icon" href="{{favicon}}">
@@ -60,7 +61,7 @@
           <button id="fit" aria-label="适应窗口" title="适应窗口 (0)">{{fit}}</button>
           <button id="expand" aria-label="全屏预览" title="全屏预览 (F)" aria-pressed="false">{{expand}}{{shrink}}</button>
         </div>
-        <button id="help" class="text-btn" aria-label="使用说明">{{help}}<span>使用说明</span></button>
+        <button id="help" class="text-btn" aria-label="说明与许可" title="说明与许可">{{help}}<span>说明与许可</span></button>
       </div>
     </section>
 
@@ -122,7 +123,11 @@
   </main>
 
   <dialog id="guide" aria-labelledby="guide-title">
-    <div class="row"><h2 id="guide-title">使用说明</h2><button id="close" aria-label="关闭">{{close}}</button></div>
+    <div class="row"><h2 id="guide-title">说明与许可</h2><button id="close" aria-label="关闭">{{close}}</button></div>
+    <details id="license">
+      <summary><span>作者 <b>SIS420550</b></span><span>非商业使用许可 {{down}}</span></summary>
+      <div id="license-text" role="region" aria-label="DotLab 非商业使用许可全文" tabindex="0">{{license}}</div>
+    </details>
     <p>点击「导入图片」，也可以把照片拖入窗口，或按 Ctrl + V 粘贴。图片只在本机处理，关闭页面后不会保留。</p>
     <h3>如何得到细密的黑白方点？</h3>
     <p>选择「有序抖动」，点阵大小设为 2 px，密度设为 56%。参考尺寸按长边 1200 px 排列方点，保留原图比例。</p>

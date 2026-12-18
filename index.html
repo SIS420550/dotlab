@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#17181a">
+  <meta name="author" content="SIS420550">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; worker-src blob:">
   <title>DotLab · 点阵转换器</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2035%2035%22%20fill%3D%22%23c4f96a%22%3E%3Ccircle%20cx%3D%223.5%22%20cy%3D%223.5%22%20r%3D%220.65%22%2F%3E%3Ccircle%20cx%3D%2210.5%22%20cy%3D%223.5%22%20r%3D%221.17%22%2F%3E%3Ccircle%20cx%3D%2217.5%22%20cy%3D%223.5%22%20r%3D%221.69%22%2F%3E%3Ccircle%20cx%3D%2224.5%22%20cy%3D%223.5%22%20r%3D%222.21%22%2F%3E%3Ccircle%20cx%3D%2231.5%22%20cy%3D%223.5%22%20r%3D%222.73%22%2F%3E%3Ccircle%20cx%3D%223.5%22%20cy%3D%2210.5%22%20r%3D%221.17%22%2F%3E%3Ccircle%20cx%3D%2210.5%22%20cy%3D%2210.5%22%20r%3D%221.69%22%2F%3E%3Ccircle%20cx%3D%2217.5%22%20cy%3D%2210.5%22%20r%3D%222.21%22%2F%3E%3Ccircle%20cx%3D%2224.5%22%20cy%3D%2210.5%22%20r%3D%222.73%22%2F%3E%3Ccircle%20cx%3D%2231.5%22%20cy%3D%2210.5%22%20r%3D%222.85%22%2F%3E%3Ccircle%20cx%3D%223.5%22%20cy%3D%2217.5%22%20r%3D%221.69%22%2F%3E%3Ccircle%20cx%3D%2210.5%22%20cy%3D%2217.5%22%20r%3D%222.21%22%2F%3E%3Ccircle%20cx%3D%2217.5%22%20cy%3D%2217.5%22%20r%3D%222.73%22%2F%3E%3Ccircle%20cx%3D%2224.5%22%20cy%3D%2217.5%22%20r%3D%222.85%22%2F%3E%3Ccircle%20cx%3D%2231.5%22%20cy%3D%2217.5%22%20r%3D%222.85%22%2F%3E%3Ccircle%20cx%3D%223.5%22%20cy%3D%2224.5%22%20r%3D%222.21%22%2F%3E%3Ccircle%20cx%3D%2210.5%22%20cy%3D%2224.5%22%20r%3D%222.73%22%2F%3E%3Ccircle%20cx%3D%2217.5%22%20cy%3D%2224.5%22%20r%3D%222.85%22%2F%3E%3Ccircle%20cx%3D%2224.5%22%20cy%3D%2224.5%22%20r%3D%222.85%22%2F%3E%3Ccircle%20cx%3D%2231.5%22%20cy%3D%2224.5%22%20r%3D%222.85%22%2F%3E%3Ccircle%20cx%3D%223.5%22%20cy%3D%2231.5%22%20r%3D%222.73%22%2F%3E%3Ccircle%20cx%3D%2210.5%22%20cy%3D%2231.5%22%20r%3D%222.85%22%2F%3E%3Ccircle%20cx%3D%2217.5%22%20cy%3D%2231.5%22%20r%3D%222.85%22%2F%3E%3Ccircle%20cx%3D%2224.5%22%20cy%3D%2231.5%22%20r%3D%222.85%22%2F%3E%3Ccircle%20cx%3D%2231.5%22%20cy%3D%2231.5%22%20r%3D%222.85%22%2F%3E%3C%2Fsvg%3E">
@@ -227,6 +228,25 @@ dialog {
   border-radius: 15px; width: min(440px, 92vw); box-shadow: 0 12px 60px #0009;
 }
 dialog::backdrop { background: #060708b8; }
+#guide:has(#license[open]) { width: min(540px, 92vw); }
+#license { border-block: 1px solid #3a3b40; margin: 14px 0; }
+#license summary {
+  list-style: none; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;
+  cursor: pointer; padding: 12px 0; gap: 6px; font-size: 13px; color: #b5b6bc;
+}
+#license summary::-webkit-details-marker { display: none; }
+#license summary b { font-weight: 600; color: var(--ink); }
+#license summary span:last-child { display: inline-flex; align-items: center; gap: 4px; color: var(--accent); }
+#license summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+#license[open] .icon { transform: rotate(180deg); }
+#license[open] ~ * { display: none; }
+#license-text {
+  color: #c9cbd1; font-size: 13px; line-height: 1.7; white-space: pre-wrap; overflow-wrap: anywhere;
+  padding: 14px 8px 16px 0; border-top: 1px solid #3a3b40; user-select: text;
+  max-height: max(120px, 100dvh - 210px); overflow-y: auto; scrollbar-width: thin;
+  scrollbar-color: #686a71 transparent;
+}
+#license-text strong, #license-text::first-line { color: var(--ink); font-weight: 600; }
 #close { padding: 6px; border-radius: 5px; color: var(--muted); }
 #close:hover { background-color: #ffffff11; }
 dialog h3 { font-weight: 600; margin-top: 20px; }
@@ -387,7 +407,7 @@ dialog .btn { width: 100%; font-size: 13px; }
           <button id="fit" aria-label="适应窗口" title="适应窗口 (0)"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H4a1 1 0 0 0-1 1v4m13-5h4a1 1 0 0 1 1 1v4M3 16v4a1 1 0 0 0 1 1h4m8 0h4a1 1 0 0 0 1-1v-4"/><rect x="7" y="8" width="10" height="8" rx="1"/></svg></button>
           <button id="expand" aria-label="全屏预览" title="全屏预览 (F)" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6m0-6-7 7m-3 9H4v-6m0 6 7-7"/></svg><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10h-6V4m0 6 7-7M4 14h6v6m0-6-7 7"/></svg></button>
         </div>
-        <button id="help" class="text-btn" aria-label="使用说明"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.25"/><path d="M9.3 9a2.7 2.7 0 1 1 4 2.35c-.92.54-1.3 1-1.3 2.15m0 3.2h.01"/></svg><span>使用说明</span></button>
+        <button id="help" class="text-btn" aria-label="说明与许可" title="说明与许可"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.25"/><path d="M9.3 9a2.7 2.7 0 1 1 4 2.35c-.92.54-1.3 1-1.3 2.15m0 3.2h.01"/></svg><span>说明与许可</span></button>
       </div>
     </section>
 
@@ -449,7 +469,33 @@ dialog .btn { width: 100%; font-size: 13px; }
   </main>
 
   <dialog id="guide" aria-labelledby="guide-title">
-    <div class="row"><h2 id="guide-title">使用说明</h2><button id="close" aria-label="关闭"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+    <div class="row"><h2 id="guide-title">说明与许可</h2><button id="close" aria-label="关闭"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+    <details id="license">
+      <summary><span>作者 <b>SIS420550</b></span><span>非商业使用许可 <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></summary>
+      <div id="license-text" role="region" aria-label="DotLab 非商业使用许可全文" tabindex="0">DotLab 非商业使用许可
+
+原作者 SIS420550
+项目主页 https://github.com/SIS420550/dotlab
+
+本许可适用于 DotLab 的源代码、离线程序、随附文档，以及修改版中沿用的 DotLab 内容。
+
+<strong>一、免费使用与修改</strong>
+在遵守本许可的条件下，你可以为非商业目的免费下载、复制和运行 DotLab，也可以修改源代码、修复问题或增加功能。
+
+<strong>二、转发与发布</strong>
+你可以为非商业目的免费转发原版，也可以免费发布修改版。发布原版或修改版时，必须保留 DotLab 名称，不得改名发布。发布修改版时须明确标注为修改版，并说明改动内容，不得冒充官方版本。
+
+<strong>三、保留作者信息</strong>
+不得删除、隐藏、更换或篡改原作者 SIS420550 的署名及原有作者信息。转发或发布时须保留这些信息和本许可全文。修改者可以另行署名，注明自己的贡献。
+
+<strong>四、禁止商业使用</strong>
+不得将 DotLab 或其修改版用于商业目的，包括出售或出租软件、将其功能整合到付费产品或服务中、承接客户制图订单、制作付费海报或其他商业素材。
+
+<strong>五、图片与署名</strong>
+本许可不改变输入图片和导出图片的权利归属，也不要求在导出图片上添加署名或水印。使用 DotLab 制图时仍须遵守第四条。
+
+本许可不限制适用法律允许无需授权即可实施的行为，也不影响 GitHub 服务条款允许的站内查看和复刻（Fork）等操作。</div>
+    </details>
     <p>点击「导入图片」，也可以把照片拖入窗口，或按 Ctrl + V 粘贴。图片只在本机处理，关闭页面后不会保留。</p>
     <h3>如何得到细密的黑白方点？</h3>
     <p>选择「有序抖动」，点阵大小设为 2 px，密度设为 56%。参考尺寸按长边 1200 px 排列方点，保留原图比例。</p>
@@ -1276,7 +1322,11 @@ $('file').onchange = () => {
   if (file) loadImage(file);
 };
 $('save').onclick = download;
-$('help').onclick = () => $('guide').showModal();
+$('help').onclick = () => {
+  $('license').open = false;
+  $('guide').showModal();
+  $('guide').scrollTop = 0;
+};
 $('close').onclick = () => $('guide').close();
 $('demo').onclick = () => { $('guide').close(); loadImage(); };
 $('guide').onclick = e => {

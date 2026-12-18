@@ -6,6 +6,10 @@ import { dirname, join } from 'node:path';
 const root = dirname(fileURLToPath(import.meta.url));
 const read = name => readFileSync(join(root, 'src', name), 'utf8');
 const sample = readFileSync(join(root, 'src/moonrise.webp')).toString('base64');
+// Keep the offline copy synchronized with the repository license.
+const license = readFileSync(join(root, 'LICENSE'), 'utf8').trim()
+  .replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
+  .replace(/^([一二三四五六七八九十]+、.+)$/gm, '<strong>$1</strong>');
 const icons = {
   shield: '<path d="M12 3 4 6v5c0 5 3 8 8 10 5-2 8-5 8-10V6Z"/><path d="m8.6 11.8 2.3 2.3 4.6-4.6"/>',
   upload: '<path d="M12 15V3m-5 5 5-5 5 5M4 14v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/>',
@@ -35,6 +39,7 @@ const dots = Array.from({ length:25 }, (_,i) => {
 const logo = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 35 35" fill="#c4f96a">${dots}</svg>`;
 const values = {
   logo,
+  license,
   favicon:'data:image/svg+xml,' + encodeURIComponent(logo),
   sample:'data:image/webp;base64,' + sample,
   styles:read('style.css'),
